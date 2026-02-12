@@ -15,17 +15,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
-#include QMK_KEYBOARD_H
-
-// Each layer gets a name for readability, which is then used in the keymap matrix below.
-// The underscores don't mean anything - you can have a layer called STUFF or any other name.
-// Layer names don't all need to be of the same length, obviously, and you can also skip them
-// entirely and just use numbers.
-enum layer_names {
-    _BASE = 0,
-    _FL,
-    _FN,
-};
+#include "keymap.h"
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
@@ -39,41 +29,83 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 +-------------------------------------------------------------------------+----|
 |LSHFT|  \ |  Z |  X |  C |  V |  B |  N |  M |  , |  . |  / | RSHIFT| UP |PGDN|
 +-------------------------------------------------------------------------+----|
-|LCTRL| LGUI| LALT|             SPACE            |RALT| FN1| FN2| LFT| DWN| RGT|
+|LCTRL| LGUI| LALT|             SPACE            |RCTL| FN1| FN2| LFT| DWN| RGT|
 +-------------------------------------------------------------------------+----+
 */ 				
   /*  Row:         0         1         2         3         4         5         6         7         8         9         10        11        12        13        14        15        */
-  [_BASE] = { {    KC_ESC,   KC_1,     KC_2,     KC_3,     KC_4,     KC_5,     KC_6,     KC_7,     KC_8,     KC_9,     KC_0,     KC_MINS,  KC_EQL,   KC_BSPC,  KC_NO,    RM_NEXT   },
+  [WIN_BASE] = { {    KC_ESC,   KC_1,     KC_2,     KC_3,     KC_4,     KC_5,     KC_6,     KC_7,     KC_8,     KC_9,     KC_0,     KC_MINS,  KC_EQL,   KC_BSPC,  KC_NO,    RM_NEXT   },
               {    KC_TAB,   KC_Q,     KC_W,     KC_E,     KC_R,     KC_T,     KC_Y,     KC_U,     KC_I,     KC_O,     KC_P,     KC_LBRC,  KC_RBRC,  KC_NO,    KC_NO,    KC_HOME   },
               {    KC_CAPS,  KC_A,     KC_S,     KC_D,     KC_F,     KC_G,     KC_H,     KC_J,     KC_K,     KC_L,     KC_SCLN,  KC_QUOT,  KC_NUHS,  KC_ENT,   KC_NO,    KC_PGUP   },
               {    KC_LSFT,  KC_NUBS,  KC_Z,     KC_X,     KC_C,     KC_V,     KC_B,     KC_N,     KC_M,     KC_COMM,  KC_DOT,   KC_SLSH,  KC_NO,    KC_RSFT,  KC_UP,    KC_PGDN   },
-              {    KC_LCTL,  KC_LGUI,  KC_LALT,  KC_NO,    KC_NO,    KC_NO,    KC_SPC,   KC_NO,    KC_NO,    KC_NO,    KC_RALT,  MO(_FL),  MO(_FN),  KC_LEFT,  KC_DOWN,  KC_RGHT   } 
+              {    KC_LCTL,  KC_LGUI,  KC_LALT,  KC_NO,    KC_NO,    KC_NO,    KC_SPC,   KC_NO,    KC_NO,    KC_NO,    KC_RCTL,  MO(WIN_FN1),  MO(FN2),  KC_LEFT,  KC_DOWN,  KC_RGHT   } 
             },
 
 /*
 +-------------------------------------------------------------------------+----+
-|`GRV|SLCK|PAUS| APP|PSCN|    |    |PREV| PLY|MNXT|MUTE|VLDN|VLUP|  BOOT  | TOG|
+|`GRV| BRD| BRU|TASK|FLXP|    |    |PREV| PLY|MNXT|MUTE|VLDN|VLUP| BTRESET| TOG|
 +-------------------------------------------------------------------------+----|
-|      |    |    |    |    |    |    |    |    |    | INS| DEL| END|      | FLG|
+|BTPAIR|BTP1|BTP2|BTP3|    |    |    |    |    |    | INS| DEL| END|      | FLG|
 +-------------------------------------------------------------------      +----|
 |        |    |    |    |    |    |    |    |    |    |    |    |   |     |    |
 +-------------------------------------------------------------------------+----|
-|     |    |    |    |    |    |    |    |    |SPD-|SPD+|    |       |HUE+|    |
+|     |    |    |    |    |    |BATT|    |    |SPD-|SPD+|    |       |HUE+|    |
 +-------------------------------------------------------------------------+----|
-|     | LALT| LGUI|             SPACE            |    |    |    |SAT-|HUE-|SAT+|
+|     |     |     |             SPACE            |RALT|    |    |SAT-|HUE-|SAT+|
 +-------------------------------------------------------------------------+----+
 */ 				
   /*  Row:        0         1         2         3         4         5         6         7         8         9         10        11        12        13        14        15        */
-  [_FL] =   { {   KC_GRV,   KC_SCRL,  KC_PAUS,  KC_APP,   KC_PSCR,  RM_VALD,  RM_VALU,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,  KC_VOLU,  QK_BOOT,  KC_NO,    RM_TOGG,  },
-              {   _______,  OU_USB,   OU_BT,    OU_AUTO,  _______,  _______,  _______,  _______,  _______,  _______,  KC_INS,   KC_DEL,   KC_END,   _______,  KC_NO,    RM_FLGN,  },
-              {   _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  KC_NO,    RM_VALU,  },
-              {   _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  RM_SPDD,  RM_SPDU,  _______,  KC_NO,    _______,  RM_HUEU,  RM_VALD,  },
-              {   _______,  KC_LALT,  KC_LGUI,  KC_NO,    KC_NO,    KC_NO,    _______,  KC_NO,    KC_NO,    KC_NO,    _______,  MO(_FL),  MO(_FN),  RM_SATD,  RM_HUED,  RM_SATU,  }
+  [WIN_FN1] =   { {   KC_GRV,   KC_BRID, KC_BRIU,   KC_TASK,   KC_FLXP,  RM_VALD,  RM_VALU,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,  KC_VOLU,  BT_RESET,  KC_NO,    RM_TOGG,  },
+              {   BT_PAIR,  BT_PROFILE1, BT_PROFILE2, BT_PROFILE3, _______,  _______,  _______,  _______,  _______,  _______,  KC_INS,   KC_DEL,   KC_END,   _______,  KC_NO,    RM_FLGN,  },
+              {   _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  KC_NO,    _______,  },
+              {   _______,  _______,  _______,  _______,  _______,  _______,  BT_BATTERY,  _______,  _______,  RM_SPDD,  RM_SPDU,  _______,  KC_NO,    _______,  RM_HUEU,  _______,  },
+              {   _______,  _______,  _______,  KC_NO,    KC_NO,    KC_NO,    _______,  KC_NO,    KC_NO,    KC_NO,    KC_RALT,  _______,  _______,  RM_SATD,  RM_HUED,  RM_SATU,  }
+            },
+
+/*
++-------------------------------------------------------------------------+----+
+|ESC |  1 |  2 |  3 |  4 |  5 |  6 |  7 |  8 |  9 |  0 |  - |  = | BACKSP | RGB|
++-------------------------------------------------------------------------+----|
+| TAB  |  Q |  W |  E |  R |  T |  Y |  U |  I |  O |  P |  [ |  ] |      |HOME|
++-------------------------------------------------------------------  RET +----|
+|CAPSLCK |  A |  S |  D |  F |  G |  H |  J |  K |  L |  ; |  ' | # |     |PGUP|
++-------------------------------------------------------------------------+----|
+|LSHFT|  \ |  Z |  X |  C |  V |  B |  N |  M |  , |  . |  / | RSHIFT| UP |PGDN|
++-------------------------------------------------------------------------+----|
+|LCTRL| LALT| LGUI|             SPACE            |RGUI| FN1| FN2| LFT| DWN| RGT|
++-------------------------------------------------------------------------+----+
+*/ 				
+  /*  Row:         0         1         2         3         4         5         6         7         8         9         10        11        12        13        14        15        */
+  [MAC_BASE] = { {    KC_ESC,   KC_1,     KC_2,     KC_3,     KC_4,     KC_5,     KC_6,     KC_7,     KC_8,     KC_9,     KC_0,     KC_MINS,  KC_EQL,   KC_BSPC,  KC_NO,    RM_NEXT   },
+              {    KC_TAB,   KC_Q,     KC_W,     KC_E,     KC_R,     KC_T,     KC_Y,     KC_U,     KC_I,     KC_O,     KC_P,     KC_LBRC,  KC_RBRC,  KC_NO,    KC_NO,    KC_HOME   },
+              {    KC_CAPS,  KC_A,     KC_S,     KC_D,     KC_F,     KC_G,     KC_H,     KC_J,     KC_K,     KC_L,     KC_SCLN,  KC_QUOT,  KC_NUHS,  KC_ENT,   KC_NO,    KC_PGUP   },
+              {    KC_LSFT,  KC_NUBS,  KC_Z,     KC_X,     KC_C,     KC_V,     KC_B,     KC_N,     KC_M,     KC_COMM,  KC_DOT,   KC_SLSH,  KC_NO,    KC_RSFT,  KC_UP,    KC_PGDN   },
+              {    KC_LCTL,  KC_LALT,  KC_LGUI,  KC_NO,    KC_NO,    KC_NO,    KC_SPC,   KC_NO,    KC_NO,    KC_NO,    KC_RGUI,  MO(MAC_FN1),  MO(FN2),  KC_LEFT,  KC_DOWN,  KC_RGHT   } 
+            },
+
+/*
++-------------------------------------------------------------------------+----+
+|`GRV| BRD| BRU|MCTL|LPAD|    |    |PREV| PLY|MNXT|MUTE|VLDN|VLUP| BTRESET| TOG|
++-------------------------------------------------------------------------+----|
+|BTPAIR|BTP1|BTP2|BTP3|    |    |    |    |    |    | INS| DEL| END|      | FLG|
++-------------------------------------------------------------------      +----|
+|        |    |    |    |    |    |    |    |    |    |    |    |   |     |    |
++-------------------------------------------------------------------------+----|
+|     |    |    |    |    |    |BATT|    |    |SPD-|SPD+|    |       |HUE+|    |
++-------------------------------------------------------------------------+----|
+|     |     |     |             SPACE            |RALT|    |    |SAT-|HUE-|SAT+|
++-------------------------------------------------------------------------+----+
+*/ 				
+  /*  Row:        0         1         2         3         4         5         6         7         8         9         10        11        12        13        14        15        */
+  [MAC_FN1] = {{  KC_GRV,   KC_BRID,  KC_BRIU,  KC_MCTL,  KC_LPAD,  RM_VALD,  RM_VALU,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,  KC_VOLU,  BT_RESET,  KC_NO,    RM_TOGG,  },
+              {   BT_PAIR,  BT_PROFILE1, BT_PROFILE2, BT_PROFILE3, _______,  _______,  _______,  _______,  _______,  _______,  KC_INS,   KC_DEL,   KC_END,   _______,  KC_NO,    RM_FLGN,  },
+              {   _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  KC_NO,    _______,  },
+              {   _______,  _______,  _______,  _______,  _______,  _______,  BT_BATTERY,  _______,  _______,  RM_SPDD,  RM_SPDU,  _______,  KC_NO,    _______,  RM_HUEU,  _______,  },
+              {   _______,  _______,  _______,  KC_NO,    KC_NO,    KC_NO,    _______,  KC_NO,    KC_NO,    KC_NO,    KC_RALT,  _______,  _______,  RM_SATD,  RM_HUED,  RM_SATU,  }
             },
 
             /*
 +-------------------------------------------------------------------------+----+
-|`GRV| F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 | F9 | F10| F11| F12|  BOOT  |    |
+| ~  | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 | F9 | F10| F11| F12|  BOOT  |    |
 +-------------------------------------------------------------------------+----|
 |      |    |    |    |    |    |    |    |    |    |    |    |    |      |    |
 +-------------------------------------------------------------------      +----|
@@ -85,38 +117,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 +-------------------------------------------------------------------------+----+
 */ 				
   /*  Row:        0         1         2         3         4         5         6         7         8         9         10        11        12        13        14        15        */
-  [_FN] =   { {   KC_GRV,   KC_F1,    KC_F2,    KC_F3,    KC_F4,    KC_F5,    KC_F6,    KC_F7,    KC_F8,    KC_F9,    KC_F10,   KC_F11,   KC_F12,   QK_BOOT,  KC_NO,    _______,  },
+  [FN2] =   { {   KC_TILD,   KC_F1,    KC_F2,    KC_F3,    KC_F4,    KC_F5,    KC_F6,    KC_F7,    KC_F8,    KC_F9,    KC_F10,   KC_F11,   KC_F12,   QK_BOOT,  KC_NO,    _______,  },
               {   _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  KC_NO,    _______,  },
               {   _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  KC_NO,    _______,  },
               {   _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,  KC_NO,    _______,  _______,  _______,  },
-              {   _______,  _______,  _______,  KC_NO,    KC_NO,    KC_NO,    _______,  KC_NO,    KC_NO,    KC_NO,    _______,  MO(_FL),  MO(_FN),  _______,  _______,  _______,  }
+              {   _______,  _______,  _______,  KC_NO,    KC_NO,    KC_NO,    _______,  KC_NO,    KC_NO,    KC_NO,    _______,  _______,  _______,  _______,  _______,  _______,  }
             },
 };
-bool dip_switch_update_user(uint8_t index, bool active){
-  switch(index){
-    case 0:
-      if(active){ //BT mode
-// do stuff
-      }
-      else{ //Cable mode
-// do stuff
-      }
-      break;
-    case 1:
-      if(active){ // Win/Android mode
-// do stuff
-      }
-      else{ // Mac/iOS mode
-// do stuff
-      }
-      break;
-  }
-  return true;
-}
-void keyboard_post_init_user(void) {
-  // Customise these values to desired behaviour
-  debug_enable=true;
-  debug_matrix=true;
-  //debug_keyboard=true;
-  //debug_mouse=true;
-}

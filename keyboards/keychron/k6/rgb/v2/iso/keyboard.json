@@ -1,12 +1,13 @@
 {
-    "keyboard_name": "K6 RGB ISO",
+    "keyboard_name": "Keychron K6 RGB ISO",
     "manufacturer": "Keychron",
     "url": "https://github.com/Keychron",
     "maintainer": "philipmourdjis",
     "usb": {
         "pid": "0xFE07",
         "vid": "0x3434",
-        "device_version": "1.0.0"
+        "device_version": "1.0.0",
+        "no_startup_check": true
     },
     "matrix_pins": {
         "cols": ["A8", "A9", "A10", "A11", "A12", "A13", "A14", "A15", "B0", "B1", "B2", "B3", "B4", "B5", "B6", "B7"],
@@ -15,12 +16,8 @@
     "diode_direction": "COL2ROW",
     "features": {
         "rgb_matrix": true,
-        "bootmagic": true,
-        "command": false,
-        "console": false,
         "extrakey": true,
-        "mousekey": false,
-        "nkro": false,
+        "nkro": true,
         "dip_switch": true
     },
     "development_board": "sn32f240b_shared_matrix",
@@ -200,6 +197,7 @@
             "pixel_rain": true
             },
         "sleep": true,
+        "timeout": 30000,
         "react_on_keyup": true
     }
 
