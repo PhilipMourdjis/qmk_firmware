@@ -1,8 +1,17 @@
 {
-    "manufacturer": "Keychron",
     "keyboard_name": "K6 RGB ISO",
+    "manufacturer": "Keychron",
+    "url": "https://github.com/Keychron",
     "maintainer": "philipmourdjis",
-    "development_board": "sn32f240b_shared_matrix",
+    "usb": {
+        "pid": "0xFE07",
+        "vid": "0x3434",
+        "device_version": "1.0.0"
+    },
+    "matrix_pins": {
+        "cols": ["A8", "A9", "A10", "A11", "A12", "A13", "A14", "A15", "B0", "B1", "B2", "B3", "B4", "B5", "B6", "B7"],
+        "rows": ["D11", "D10", "D9", "D8", "D7"]
+    },
     "diode_direction": "COL2ROW",
     "features": {
         "rgb_matrix": true,
@@ -14,15 +23,7 @@
         "nkro": false,
         "dip_switch": true
     },
-    "matrix_pins": {
-        "cols": [ "A8", "A9", "A10", "A11", "A12", "A13", "A14", "A15", "B0", "B1", "B2", "B3", "B4", "B5", "B6", "B7" ],
-        "rows": [ "D11", "D10", "D9", "D8", "D7" ]
-    },
-    "usb": {
-        "device_version": "1.0.0",
-        "pid": "0xFE07",
-        "vid": "0x3434"
-    },
+    "development_board": "sn32f240b_shared_matrix",
     "indicators": {
         "caps_lock": "B9",
         "on_state": 1
@@ -176,9 +177,6 @@
                 { "matrix": [ 4, 14 ], "flags": 4, "x": 174, "y": 51 },
                 { "matrix": [ 4, 15 ], "flags": 4, "x": 187, "y": 51 }
             ],
-            "react_on_keyup": true,
-            "sleep": true,
-
         "animations": { 
             "gradient_left_right": true,
             "breathing": true,
@@ -200,7 +198,9 @@
             "solid_splash": true,
             "solid_multisplash": true,
             "pixel_rain": true
-            }
+            },
+        "sleep": true,
+        "react_on_keyup": true
     }
 
 }
